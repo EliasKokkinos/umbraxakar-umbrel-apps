@@ -4,9 +4,20 @@ A community app store for one umbrelOS box: the two companion apps for the *Book
 Fallen* campaign. It exists so they appear as proper tiles on the dashboard instead of
 being URLs to remember.
 
-It is **not useful to anyone else.** Both apps run images built on a private PC and loaded
-onto that box with `docker load`; nothing is published to a registry, so installing these
-elsewhere would fail to find the images. Only the manifests live here.
+It is **not useful to anyone else.** Both apps pull their images from a registry that runs
+on that one box and listens on loopback only, so installing these anywhere else would fail
+to find the images. Only the manifests live here.
+
+## Why there is a registry at all
+
+umbreld pulls every `image:` in an app's compose on install and on update. It does this
+through the Docker API, so it does not check whether the image is already present and it
+does not honour `pull_policy`. An image put on the box with `docker load` is therefore
+invisible to the installer, and the install fails with `pull access denied`.
+
+So the box runs its own `registry:2` on `127.0.0.1:5000` (compose in the main repo, under
+`deploy/registry/`). The dev PC builds an image, opens an SSH tunnel, and pushes to it.
+Nothing is exposed to the LAN or the tailnet, and only changed layers go over the wire.
 
 ## Adding it
 
