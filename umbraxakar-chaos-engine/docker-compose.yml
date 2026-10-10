@@ -1,0 +1,24 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: umbraxakar-chaos-engine_server_1
+      APP_PORT: 7400
+      # No login in front, matching how this ran before it became an Umbrel app. The DM
+      # and table screens must also share an origin for BroadcastChannel, and an auth
+      # redirect on the TV window would break that.
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    # Built on the dev PC and loaded onto this box with `docker load`. Nothing is
+    # published to a registry, so there is no image to pull.
+    image: chaos-engine:latest
+    pull_policy: never
+    restart: on-failure
+    environment:
+      - DATA_DIR=/data
+    volumes:
+      # The campaign's own state: autosave.json, snapshots.json, portraits.json.
+      # Carried over from ~/chaos-engine/data when this became an Umbrel app.
+      - ${APP_DATA_DIR}/data:/data

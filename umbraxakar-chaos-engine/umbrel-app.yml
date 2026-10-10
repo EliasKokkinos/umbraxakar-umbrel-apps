@@ -1,0 +1,38 @@
+manifestVersion: 1.1
+id: umbraxakar-chaos-engine
+category: files
+name: Chaos Engine
+version: "1.0.0"
+tagline: The defence of Edar, played over the table
+description: >-
+  A companion app for a long-running tabletop campaign: a strategic
+  defence-of-Edar meta-game played on a TV over the table and driven from the
+  DM's laptop.
+
+
+  A turn is three in-game days. A commander takes command and sways the morale
+  of the resources tied to their story, new Chaos portals appear, groups and
+  heroes are sent to meet them, and the castle heals, trains and entertains what
+  comes home. At the end of the turn the dice are rolled, reviewed, and
+  committed.
+
+
+  Two screens: /dm on a laptop has full control, /table on the TV shows the
+  players what they are allowed to see and never the rest.
+
+
+  The game's data — the autosave, the turn snapshots and the portraits — lives on
+  this box and is included in its app backup.
+developer: Book of the Fallen
+website: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps
+repo: https://github.com/EliasKokkinos/Umbraxakar
+support: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps/issues
+port: 7400
+gallery: []
+icon: https://raw.githubusercontent.com/EliasKokkinos/umbraxakar-umbrel-apps/main/umbraxakar-chaos-engine/icon.svg
+path: "/dm"
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
+releaseNotes: ""
+submitter: Book of the Fallen

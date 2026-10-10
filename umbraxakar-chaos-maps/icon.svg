@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Chaos Maps">
+  <title>Chaos Maps</title>
+  <!-- A war table at night: slate ground, bone grid, a coastline beneath it. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#252b3c"/>
+      <stop offset="1" stop-color="#161a26"/>
+    </linearGradient>
+    <clipPath id="plate">
+      <rect x="28" y="28" width="200" height="200" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <rect width="256" height="256" rx="56" fill="url(#ground)"/>
+
+  <g clip-path="url(#plate)">
+    <rect x="28" y="28" width="200" height="200" fill="#1b2030"/>
+    <!-- Landmass, the thing the grid is laid over. -->
+    <path d="M44 186c20-6 26-30 50-36s32 12 52-2 18-36 42-34c12 1 20 9 26 19v95H44z"
+          fill="#30374b"/>
+    <path d="M44 204c24-4 34-20 58-24s34 8 54-4 22-26 44-24v76H44z" fill="#3d455c"/>
+
+    <!-- The grid itself, the point of the app. -->
+    <g stroke="#e7e1d2" stroke-width="2" opacity="0.5">
+      <path d="M68 28V228M108 28V228M148 28V228M188 28V228"/>
+      <path d="M28 68H228M28 108H228M28 148H228M28 188H228"/>
+    </g>
+    <!-- One heavier line, as the app draws every N cells. -->
+    <g stroke="#c9a55a" stroke-width="3" opacity="0.9">
+      <path d="M148 28V228"/>
+      <path d="M28 148H228"/>
+    </g>
+  </g>
+
+  <rect x="28" y="28" width="200" height="200" rx="14" fill="none" stroke="#3d455c" stroke-width="3"/>
+</svg>

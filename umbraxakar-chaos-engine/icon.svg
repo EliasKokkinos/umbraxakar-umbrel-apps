@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Chaos Engine">
+  <title>Chaos Engine</title>
+  <!-- A Chaos portal over the war table: embers burning hotter toward the centre,
+       in the same amber-to-red the app uses for corruption. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#252b3c"/>
+      <stop offset="1" stop-color="#161a26"/>
+    </linearGradient>
+    <radialGradient id="ember" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f5b04a"/>
+      <stop offset="0.45" stop-color="#e86b30"/>
+      <stop offset="1" stop-color="#c22a26"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="256" height="256" rx="56" fill="url(#ground)"/>
+
+  <!-- The table beneath, faint. -->
+  <g stroke="#3d455c" stroke-width="2" opacity="0.6">
+    <path d="M40 96H216M40 160H216M96 40V216M160 40V216"/>
+  </g>
+
+  <!-- The portal. -->
+  <circle cx="128" cy="128" r="62" fill="url(#ember)" opacity="0.92"/>
+  <circle cx="128" cy="128" r="62" fill="none" stroke="#f5b04a" stroke-width="3" opacity="0.8"/>
+  <circle cx="128" cy="128" r="40" fill="none" stroke="#1b2030" stroke-width="4" opacity="0.5"/>
+  <circle cx="128" cy="128" r="18" fill="#1b2030" opacity="0.75"/>
+
+  <!-- Mother Dark's violet, the counterweight the campaign plays against Chaos. -->
+  <circle cx="196" cy="68" r="13" fill="#9d8ae6"/>
+  <circle cx="196" cy="68" r="13" fill="none" stroke="#e7e1d2" stroke-width="2" opacity="0.35"/>
+</svg>

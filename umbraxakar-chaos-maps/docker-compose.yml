@@ -1,0 +1,21 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: umbraxakar-chaos-maps_server_1
+      APP_PORT: 7401
+      # No login in front, matching how this ran before it became an Umbrel app. The two
+      # screens must also share an origin for BroadcastChannel, and an auth redirect on
+      # the TV window would break that.
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    # Built on the dev PC and loaded onto this box with `docker load`. Nothing is
+    # published to a registry, so there is no image to pull: `never` makes that explicit
+    # and turns a missing image into a clear error instead of a slow registry timeout.
+    image: chaos-maps:latest
+    pull_policy: never
+    restart: on-failure
+    # Stateless on purpose. Every grid preset lives in the browser, so there is no
+    # volume here and nothing on this box to back up.

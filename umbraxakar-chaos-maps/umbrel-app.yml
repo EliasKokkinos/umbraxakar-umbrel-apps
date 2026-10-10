@@ -1,0 +1,41 @@
+manifestVersion: 1.1
+id: umbraxakar-chaos-maps
+category: files
+name: Chaos Maps
+version: "1.0.0"
+tagline: Battlemaps and grids for the table
+description: >-
+  A battlemap presenter for a tabletop game. Load a still image or an animated
+  map video, show it on the TV, and lay a configurable grid over it.
+
+
+  Most commercial battlemap art is either gridless, and needs a grid drawn, or
+  carries one baked in at a stated pitch that has to be matched rather than
+  fought. Chaos Maps does both: drag a line across a run of cells you can count,
+  say how many you crossed, and the cell size, angle and offset are solved from
+  it at once. Square and hex grids are supported, and each map's grid is
+  remembered.
+
+
+  Two screens: /control on a laptop has the map library and every control,
+  /present on the TV shows only the map and the grid. They stay in step over
+  BroadcastChannel, so open both on this same address.
+
+
+  Note: served over plain http this is not a secure context, so the browser
+  withholds the File System Access API and the remembered folder library is
+  unavailable. Maps are opened by dragging a file onto the preview. Grids,
+  calibration, presets and the TV sync all work normally.
+developer: Book of the Fallen
+website: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps
+repo: https://github.com/EliasKokkinos/Umbraxakar
+support: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps/issues
+port: 7401
+gallery: []
+icon: https://raw.githubusercontent.com/EliasKokkinos/umbraxakar-umbrel-apps/main/umbraxakar-chaos-maps/icon.svg
+path: "/control"
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
+releaseNotes: ""
+submitter: Book of the Fallen
