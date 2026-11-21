@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="The Codex">
+  <title>The Codex</title>
+  <!-- The company's book of names: a bound ledger on the war table, brass on slate,
+       the same mark as the app's favicon drawn large. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#252b3c"/>
+      <stop offset="1" stop-color="#161a26"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#30374b"/>
+      <stop offset="1" stop-color="#1b2030"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="256" height="256" rx="56" fill="url(#ground)"/>
+
+  <!-- The page block, showing below the cover. -->
+  <path d="M70 196a18 18 0 0 1 18-18h102v30H88a18 18 0 0 1-18-12z" fill="#e7e1d2" opacity="0.85"/>
+  <path d="M96 188h86M96 198h86" stroke="#b5b1a5" stroke-width="2"/>
+
+  <!-- The cover and spine. -->
+  <path d="M70 62a18 18 0 0 1 18-18h84a18 18 0 0 1 18 18v116H88a18 18 0 0 0-18 18z"
+        fill="url(#cover)" stroke="#c9a55a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M70 196a18 18 0 0 0 18 18h102" fill="none" stroke="#c9a55a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M92 50v124" stroke="#c9a55a" stroke-width="3" opacity="0.55"/>
+
+  <!-- A face on the cover: every page behind it is a person. -->
+  <circle cx="141" cy="96" r="17" fill="none" stroke="#e7e1d2" stroke-width="5"/>
+  <path d="M112 150c3-18 15-27 29-27s26 9 29 27" fill="none" stroke="#e7e1d2" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Mother Dark's violet, the ribbon marking the place. -->
+  <path d="M160 178v40l-9-8-9 8v-40z" fill="#9d8ae6"/>
+</svg>

@@ -1,0 +1,33 @@
+manifestVersion: 1.1
+id: umbraxakar-codex
+category: files
+name: The Codex
+version: "1.0.0"
+tagline: Everyone the Iron Company has met
+description: >-
+  A browsable directory of every person the Iron Company has met in the Book of
+  the Fallen campaign: a searchable, filterable roster with a portrait and a
+  dossier behind each name.
+
+
+  It also holds the Forge, a work order for the castle forge. Choose the item,
+  the metal, the smith and the enchanter, and it states the difficulty of every
+  roll in the DM's own smithing arithmetic. It rolls no dice and records nothing.
+
+
+  This is the player edition. The roster is generated from the campaign archive
+  when the image is built, and anything the party has not learned is left out of
+  the image, not hidden in the page.
+developer: Book of the Fallen
+website: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps
+repo: https://github.com/EliasKokkinos/Umbraxakar
+support: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps/issues
+port: 7402
+gallery: []
+icon: https://raw.githubusercontent.com/EliasKokkinos/umbraxakar-umbrel-apps/main/umbraxakar-codex/icon.svg
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
+releaseNotes: ""
+submitter: Book of the Fallen

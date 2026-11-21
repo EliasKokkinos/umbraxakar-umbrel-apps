@@ -1,10 +1,10 @@
 # Umbraxakar — Umbrel app store
 
-A community app store for one umbrelOS box: the two companion apps for the *Book of the
+A community app store for one umbrelOS box: the three companion apps for the *Book of the
 Fallen* campaign. It exists so they appear as proper tiles on the dashboard instead of
 being URLs to remember.
 
-It is **not useful to anyone else.** Both apps pull their images from a registry that runs
+It is **not useful to anyone else.** The apps pull their images from a registry that runs
 on that one box and listens on loopback only, so installing these anywhere else would fail
 to find the images. Only the manifests live here.
 
@@ -22,7 +22,7 @@ Nothing is exposed to the LAN or the tailnet, and only changed layers go over th
 ## Adding it
 
 In umbrelOS: **App Store → ⋯ → Community App Stores → Add**, then paste this repository's
-URL. Both apps appear under their own store heading.
+URL. The apps appear under their own store heading.
 
 ## The apps
 
@@ -30,13 +30,16 @@ URL. Both apps appear under their own store heading.
 |---|---|---|---|
 | Chaos Engine | 7400 | `/dm` | `${APP_DATA_DIR}/data` — autosave, turn snapshots, portraits |
 | Chaos Maps | 7401 | `/control` | none; grid presets live in the browser |
+| The Codex | 7402 | `/` | none; the roster is built into the image |
 
-Both also have a second screen meant for a TV — `/table` and `/present` respectively.
+The first two also have a second screen meant for a TV — `/table` and `/present` respectively.
 **Open both screens on the same address**, since the two windows talk over
 `BroadcastChannel`, which is scoped to the origin.
 
-Neither app sits behind Umbrel's login (`PROXY_AUTH_ADD: "false"`), matching how they ran
-before they became Umbrel apps. They rely on the LAN and tailnet being trusted.
+No app sits behind Umbrel's login (`PROXY_AUTH_ADD: "false"`), matching how they ran
+before they became Umbrel apps. They rely on the LAN and tailnet being trusted. The Codex
+is the one the players are meant to open, so its image holds the player edition only:
+DM-only passages and people the party has not met are left out when it is built.
 
 ## Updating an app
 
@@ -51,6 +54,8 @@ umbrel-app-store.yml              id: umbraxakar, name: Umbraxakar
 umbraxakar-chaos-engine/
   umbrel-app.yml  docker-compose.yml  icon.svg
 umbraxakar-chaos-maps/
+  umbrel-app.yml  docker-compose.yml  icon.svg
+umbraxakar-codex/
   umbrel-app.yml  docker-compose.yml  icon.svg
 ```
 

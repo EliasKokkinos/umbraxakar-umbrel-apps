@@ -1,0 +1,22 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: umbraxakar-codex_server_1
+      APP_PORT: 7402
+      # No login in front, matching the other two apps. That is safe only because the
+      # image holds the PLAYER edition: the DM-only passages and the people the party
+      # has not met are left out at build time, not hidden in the browser.
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    # Built on the dev PC and loaded into this box's own registry by the deploy script.
+    # It has to come from a registry: umbreld pulls every image in this file on install
+    # and on update, without checking whether it is already present and without honouring
+    # `pull_policy`, so a `docker load`ed image is not enough. The registry listens on
+    # loopback only, so nothing here is reachable from the LAN or the tailnet.
+    image: localhost:5000/codex:latest
+    restart: on-failure
+    # Stateless on purpose. The roster is generated from the campaign archive at build
+    # time and the Forge records nothing, so there is no volume and nothing to back up.
