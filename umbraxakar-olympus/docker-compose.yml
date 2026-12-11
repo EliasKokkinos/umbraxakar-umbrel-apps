@@ -1,0 +1,19 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: umbraxakar-olympus_server_1
+      APP_PORT: 7403
+      # Umbrel's login stays in front (unlike the campaign apps): Olympus holds personal
+      # lists and todos, and it is reachable over the LAN and the tailnet.
+
+  server:
+    # Built on the dev PC and loaded into this box's own registry by deploy/deploy-umbrel.ps1.
+    # It has to come from a registry: umbreld pulls every image in this file on install and
+    # on update, so a `docker load`ed image is not enough. The registry listens on loopback.
+    image: localhost:5000/olympus:latest
+    restart: on-failure
+    volumes:
+      # olympus.db (SQLite, WAL) lives here, so Umbrel's app backups include it.
+      - ${APP_DATA_DIR}/data:/data

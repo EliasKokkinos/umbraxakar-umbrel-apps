@@ -1,0 +1,33 @@
+manifestVersion: 1.1
+id: umbraxakar-olympus
+category: files
+name: Olympus
+version: "1.0.0"
+tagline: The lists you work through, and the things to do
+description: >-
+  A personal home for long lists: the top 500 RPGs of all time, sci-fi and
+  fantasy films and books, or any list of your own. Each list is a table sorted
+  by release date, with the critic score, a link to a description, and a status
+  for every entry (want to play, playing, played, ignore, and so on), plus your
+  own rating and notes.
+
+
+  Olympus also keeps a todo list with dates, tags and lists of its own, and one
+  search box across everything.
+
+
+  The ready-made lists come from Wikidata, Wikipedia and Open Library. Everything
+  you add or change is stored in a SQLite database in the app's own data folder.
+developer: Umbraxakar
+website: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps
+repo: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps
+support: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps/issues
+port: 7403
+gallery: []
+icon: https://raw.githubusercontent.com/EliasKokkinos/umbraxakar-umbrel-apps/main/umbraxakar-olympus/icon.svg
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
+releaseNotes: ""
+submitter: Umbraxakar
