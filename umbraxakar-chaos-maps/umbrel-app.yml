@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: umbraxakar-chaos-maps
 category: files
 name: Chaos Maps
-version: "1.0.0"
+version: "1.1.0"
 tagline: Battlemaps and grids for the table
 description: >-
   A battlemap presenter for a tabletop game. Load a still image or an animated
@@ -17,9 +17,11 @@ description: >-
   remembered.
 
 
-  Two screens: /control on a laptop has the map library and every control,
-  /present on the TV shows only the map and the grid. They stay in step over
-  BroadcastChannel, so open both on this same address.
+  Two screens: /control on a laptop has the library, sessions and every control,
+  /present on the TV shows only what the DM sends. They stay in step over
+  BroadcastChannel, so open both on this same address. Sessions, grids, the cast
+  and handouts are kept on this Umbrel, behind a DM key that is generated into the
+  app's data folder on first start.
 
 
   Note: served over plain http this is not a secure context, so the browser
@@ -37,5 +39,9 @@ path: "/control"
 defaultUsername: ""
 defaultPassword: ""
 torOnly: false
-releaseNotes: ""
+releaseNotes: >-
+  Sessions: prepare a running order of scenes before game night and resume it at the
+  table. Handouts and portrait spotlights. Prepare out of sight and send with Enter;
+  hold and blackout; quarter turns; framing sent to the TV. Sessions, presets, cast and
+  handouts are now kept on the Umbrel behind a DM key.
 submitter: Book of the Fallen

@@ -18,5 +18,9 @@ services:
     # loopback only, so nothing here is reachable from the LAN or the tailnet.
     image: localhost:5000/chaos-maps:latest
     restart: on-failure
-    # Stateless on purpose. Every grid preset lives in the browser, so there is no
-    # volume here and nothing on this box to back up.
+    environment:
+      - DATA_DIR=/data
+    volumes:
+      # Sessions, grid presets, the cast, handouts and their images, and the DM key.
+      # Map files are never stored here; they stay on the DM's own disk.
+      - ${APP_DATA_DIR}/data:/data
