@@ -7,6 +7,12 @@ services:
       APP_PORT: 7403
       # Umbrel's login stays in front (unlike the campaign apps): Olympus holds personal
       # lists and todos, and it is reachable over the LAN and the tailnet.
+      #
+      # The Cloudflare Tunnel does NOT come through here. Umbrel's login redirects to
+      # <host>:2000, which does not exist on the public hostname, so the tunnel's route for
+      # olympus.umbraxakar.com points straight at http://umbraxakar-olympus_server_1:7403
+      # (both containers sit on umbrel_main_network). Cloudflare Access is the login there,
+      # and the server checks the Access token itself (below).
 
   server:
     # Built on the dev PC and loaded into this box's own registry by deploy/deploy-umbrel.ps1.
@@ -14,6 +20,12 @@ services:
     # on update, so a `docker load`ed image is not enough. The registry listens on loopback.
     image: localhost:5000/olympus:latest
     restart: on-failure
+    environment:
+      # Not secrets: the team domain is public and an AUD tag only names an Access application.
+      # A request for olympus.umbraxakar.com needs a valid token for this AUD or gets 403.
+      # Requests through Umbrel's login on the LAN and the tailnet carry no token and pass.
+      - CF_ACCESS_TEAM_DOMAIN=umbraxakar.cloudflareaccess.com
+      - CF_ACCESS_AUD=705146e9e37608f535f3f5918f21c42b6352034a989a4783db9de493f5c2cc55
     volumes:
       # olympus.db (SQLite, WAL) lives here, so Umbrel's app backups include it.
       - ${APP_DATA_DIR}/data:/data

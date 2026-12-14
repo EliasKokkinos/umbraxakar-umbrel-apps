@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: umbraxakar-olympus
 category: files
 name: Olympus
-version: "1.0.0"
+version: "1.0.1"
 tagline: The lists you work through, and the things to do
 description: >-
   A personal home for long lists: the top 500 RPGs of all time, sci-fi and
@@ -29,5 +29,7 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 torOnly: false
-releaseNotes: ""
+releaseNotes: >-
+  Checks the Cloudflare Access token on olympus.umbraxakar.com. Umbrel's login
+  still guards the app on the home network and the tailnet.
 submitter: Umbraxakar
