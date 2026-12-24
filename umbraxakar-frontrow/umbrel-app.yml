@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: umbraxakar-frontrow
 category: media
 name: FrontRow
-version: "1.0.0"
+version: "1.0.1"
 tagline: Films, series and YouTube in one place
 description: >-
   FrontRow browses films and series from Stremio add-ons and plays them in your
@@ -25,10 +25,15 @@ repo: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps
 support: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps/issues
 port: 7404
 gallery: []
+permissions:
+  # umbrelOS hands the graphics chip only to apps that ask for it here.
+  - GPU
 icon: https://raw.githubusercontent.com/EliasKokkinos/umbraxakar-umbrel-apps/main/umbraxakar-frontrow/icon.svg
 path: ""
 defaultUsername: ""
 defaultPassword: ""
 torOnly: false
-releaseNotes: The first version.
+releaseNotes: >-
+  Converts films with the graphics chip, and no longer converts the picture of
+  4K films that your browser can play by itself.
 submitter: Umbraxakar
