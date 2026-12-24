@@ -1,0 +1,38 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: umbraxakar-frontrow_server_1
+      APP_PORT: 7404
+      # Umbrel's login stays in front, on the home network and the tailnet. FrontRow plays from your
+      # own debrid account, so it has no public address: no Cloudflare Tunnel route points here.
+
+  server:
+    # Built on the dev PC and loaded into this box's own registry by deploy/deploy-umbrel.ps1.
+    image: localhost:5000/frontrow:latest
+    restart: on-failure
+    environment:
+      STREAM_SERVER: http://umbraxakar-frontrow_stream_1:11470
+      # Where the streaming server finds FrontRow, which hands it the films without their real links.
+      SELF_URL: http://umbraxakar-frontrow_server_1:7404
+    volumes:
+      # frontrow.db (SQLite, WAL): your add-on links, library and progress.
+      - ${APP_DATA_DIR}/data/frontrow:/data
+
+  stream:
+    # Stremio's own streaming server (v4.24.0): converts what a browser cannot play.
+    # No port is published: only FrontRow talks to it.
+    image: stremio/server:v4.24.0@sha256:76853b6c888c44553cebededad93a3c94cae844c61e87eb9d587e3b38fa15d6a
+    restart: on-failure
+    environment:
+      NO_CORS: "1"
+      CASTING_DISABLED: "1"
+    devices:
+      # The graphics chip. FrontRow checks at its start that it works, and uses the processor if not.
+      - /dev/dri:/dev/dri
+    # A 4K conversion must not take the other apps down with it.
+    mem_limit: 2500m
+    cpus: 8
+    volumes:
+      - ${APP_DATA_DIR}/data/stream-server:/root/.stremio-server

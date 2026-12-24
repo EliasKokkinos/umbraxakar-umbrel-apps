@@ -1,0 +1,34 @@
+manifestVersion: 1.1
+id: umbraxakar-frontrow
+category: media
+name: FrontRow
+version: "1.0.0"
+tagline: Films, series and YouTube in one place
+description: >-
+  FrontRow browses films and series from Stremio add-ons and plays them in your
+  browser. It comes with Cinemeta for the catalogs and OpenSubtitles for the
+  subtitles. Add your own Torrentio link in Settings to play through your
+  debrid service.
+
+
+  YouTube is part of it: follow channels, see their new videos in order, and
+  watch them in YouTube's own player. Search and popular videos need a free
+  Google API key.
+
+
+  Films, episodes and videos you stop partway wait under Continue watching.
+  Your links, library and progress stay in a SQLite database in the app's own
+  data folder.
+developer: Umbraxakar
+website: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps
+repo: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps
+support: https://github.com/EliasKokkinos/umbraxakar-umbrel-apps/issues
+port: 7404
+gallery: []
+icon: https://raw.githubusercontent.com/EliasKokkinos/umbraxakar-umbrel-apps/main/umbraxakar-frontrow/icon.svg
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+torOnly: false
+releaseNotes: The first version.
+submitter: Umbraxakar

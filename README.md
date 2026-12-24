@@ -1,7 +1,7 @@
 # Umbraxakar — Umbrel app store
 
 A community app store for one umbrelOS box: the three companion apps for the *Book of the
-Fallen* campaign, and Olympus, a personal lists-and-todo app. It exists so they appear as proper tiles on the dashboard instead of
+Fallen* campaign, Olympus, a personal lists-and-todo app, and FrontRow, for films, series and YouTube. It exists so they appear as proper tiles on the dashboard instead of
 being URLs to remember.
 
 It is **not useful to anyone else.** The apps pull their images from a registry that runs
@@ -32,6 +32,7 @@ URL. The apps appear under their own store heading.
 | Chaos Maps | 7401 | `/control` | none; grid presets live in the browser |
 | The Codex | 7402 | `/` | none; the roster is built into the image |
 | Olympus | 7403 | `/` | `${APP_DATA_DIR}/data` — `olympus.db` (SQLite): lists, statuses, notes, todos |
+| FrontRow | 7404 | `/` | `${APP_DATA_DIR}/data` — `frontrow/frontrow.db` (SQLite): add-on links, library, progress; `stream-server/`: the converter's settings and cache |
 
 The first two also have a second screen meant for a TV — `/table` and `/present` respectively.
 **Open both screens on the same address**, since the two windows talk over
@@ -42,9 +43,12 @@ before they became Umbrel apps. They rely on the LAN and tailnet being trusted. 
 is the one the players are meant to open, so its image holds the player edition only:
 DM-only passages and people the party has not met are left out when it is built.
 
-**Olympus is the exception:** it keeps Umbrel's login in front, since it holds personal
-lists and todos. Its code lives in a separate, local-only repo (`E:\Projects\Olympus`);
-only its manifest is here.
+**Olympus and FrontRow are the exceptions:** they keep Umbrel's login in front, since they hold
+personal lists and private add-on links. Their code lives in separate, local-only projects;
+only their manifests are here.
+
+FrontRow has a second container, Stremio's public streaming server, pinned by digest. umbreld
+pulls that one from Docker Hub.
 
 ## Updating an app
 
@@ -64,6 +68,8 @@ umbraxakar-codex/
   umbrel-app.yml  docker-compose.yml  icon.svg
 umbraxakar-olympus/
   umbrel-app.yml  docker-compose.yml  icon.svg  data/.gitkeep
+umbraxakar-frontrow/
+  umbrel-app.yml  docker-compose.yml  icon.svg  data/frontrow/.gitkeep  data/stream-server/.gitkeep
 ```
 
 Every app id must begin with the store id (`umbraxakar-`); umbreld filters out any that
