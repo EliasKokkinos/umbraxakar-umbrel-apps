@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: umbraxakar-frontrow
 category: media
 name: FrontRow
-version: "1.0.1"
+version: "1.1.0"
 tagline: Films, series and YouTube in one place
 description: >-
   FrontRow browses films and series from Stremio add-ons and plays them in your
@@ -34,6 +34,7 @@ defaultUsername: ""
 defaultPassword: ""
 torOnly: false
 releaseNotes: >-
-  Converts films with the graphics chip, and no longer converts the picture of
-  4K films that your browser can play by itself.
+  Profiles: everyone has their own library, history, channels and settings.
+  What you had so far is in the first profile. Films play at home and over
+  Tailscale only.
 submitter: Umbraxakar

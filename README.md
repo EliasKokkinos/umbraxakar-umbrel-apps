@@ -44,7 +44,9 @@ is the one the players are meant to open, so its image holds the player edition 
 DM-only passages and people the party has not met are left out when it is built.
 
 **Olympus and FrontRow are the exceptions:** they keep Umbrel's login in front, since they hold
-personal lists and private add-on links. Their code lives in separate, local-only projects;
+personal lists and private add-on links. That login does not work through the Cloudflare Tunnel,
+so their public routes go straight to their servers, which check the Cloudflare Access login
+themselves. Their code lives in separate, local-only projects;
 only their manifests are here.
 
 FrontRow has a second container, Stremio's public streaming server, pinned by digest. umbreld

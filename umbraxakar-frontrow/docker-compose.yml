@@ -5,8 +5,10 @@ services:
     environment:
       APP_HOST: umbraxakar-frontrow_server_1
       APP_PORT: 7404
-      # Umbrel's login stays in front, on the home network and the tailnet. FrontRow plays from your
-      # own debrid account, so it has no public address: no Cloudflare Tunnel route points here.
+      # Umbrel's login stays in front, on the home network and the tailnet. A public address must
+      # not come through here (Umbrel's login does not work there): its route goes straight to the
+      # server, which checks the Cloudflare Access token itself. Without CF_ACCESS_TEAM_DOMAIN and
+      # CF_ACCESS_AUD below, the server refuses every request for the public domain.
 
   server:
     # Built on the dev PC and loaded into this box's own registry by deploy/deploy-umbrel.ps1.
@@ -16,6 +18,10 @@ services:
       STREAM_SERVER: http://umbraxakar-frontrow_stream_1:11470
       # Where the streaming server finds FrontRow, which hands it the films without their real links.
       SELF_URL: http://umbraxakar-frontrow_server_1:7404
+      # Cloudflare Access in front of frontrow.umbraxakar.com. Neither value is a secret: the tag only
+      # says which Access application a login must have been made for.
+      CF_ACCESS_TEAM_DOMAIN: umbraxakar.cloudflareaccess.com
+      CF_ACCESS_AUD: 4421285eea5d6934980d3e1dd93a73ea2a5d947bc61b8e2b07cee79b1244836e
     volumes:
       # frontrow.db (SQLite, WAL): your add-on links, library and progress.
       - ${APP_DATA_DIR}/data/frontrow:/data
