@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: umbraxakar-frontrow
 category: media
 name: FrontRow
-version: "1.2.2"
+version: "1.2.3"
 tagline: Films, series and YouTube in one place
 description: >-
   FrontRow browses films and series from Stremio add-ons and plays them in your
@@ -34,12 +34,11 @@ defaultUsername: ""
 defaultPassword: ""
 torOnly: false
 releaseNotes: >-
-  Lists: add any public list from mdblist.com by its link, or pick from ready
-  ones such as Trending, IMDb top 250 and Netflix. Choose in Settings which
-  lists show on Discover, only in the menu, or not at all, and in what order.
-  The Featured lists start hidden.
+  Lists load more titles as you scroll. The IMDb and Metacritic scores of a
+  title open its page there, and Metacritic's has its logo.
 
 
-  Since 1.2.0: abandoned titles, labels for seen and abandoned, filters that
-  are remembered, several genres at once, and a menu of episodes in the player.
+  Since 1.2.0: lists from mdblist.com, choosing which lists show where,
+  abandoned titles, labels for seen and abandoned, filters that are
+  remembered, and a menu of episodes in the player.
 submitter: Umbraxakar
