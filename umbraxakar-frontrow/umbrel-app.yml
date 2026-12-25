@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: umbraxakar-frontrow
 category: media
 name: FrontRow
-version: "1.2.0"
+version: "1.2.1"
 tagline: Films, series and YouTube in one place
 description: >-
   FrontRow browses films and series from Stremio add-ons and plays them in your
@@ -34,13 +34,14 @@ defaultUsername: ""
 defaultPassword: ""
 torOnly: false
 releaseNotes: >-
-  Search by actor: each has a page with their films and series.
-  Choose the lowest IMDb score the lists show.
-  Icons on every poster: add to the library, set as seen, or hide. A slider
-  for the size of the pictures. Films and series apart in the menu, and TorBox
-  in a group of its own. IMDb scores everywhere, and Metacritic's user scores
-  with a free MDBList key.
+  Set a film or series as abandoned, and see at a glance what is seen (green)
+  or abandoned (red) on its poster. Filter every list by that, pick several
+  genres or years at once, and clear all filters with one button. Each browser
+  remembers its filters.
 
-  Since 1.1.0: profiles, each with their own library, history, channels and
-  settings.
+
+  In the player: a way back to the series and a menu of its episodes, and
+  subtitles that should stay visible in full screen. Metacritic's critic score
+  shows where there is no user score. An icon in Settings copies an add-on's
+  link.
 submitter: Umbraxakar
