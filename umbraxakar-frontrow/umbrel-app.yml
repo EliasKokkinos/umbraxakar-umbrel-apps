@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: umbraxakar-frontrow
 category: media
 name: FrontRow
-version: "1.2.3"
+version: "1.2.4"
 tagline: Films, series and YouTube in one place
 description: >-
   FrontRow browses films and series from Stremio add-ons and plays them in your
@@ -34,11 +34,13 @@ defaultUsername: ""
 defaultPassword: ""
 torOnly: false
 releaseNotes: >-
-  Lists load more titles as you scroll. The IMDb and Metacritic scores of a
-  title open its page there, and Metacritic's has its logo.
+  Continue watching is back: marking a title as abandoned no longer empties it.
+  A short look at another episode no longer hides a series there, and the
+  30-second clips that Torrentio plays in place of a video no longer count as
+  watching.
 
 
-  Since 1.2.0: lists from mdblist.com, choosing which lists show where,
-  abandoned titles, labels for seen and abandoned, filters that are
+  Since 1.2.0: lists load more as you scroll, scores link to IMDb and
+  Metacritic, lists from mdblist.com, abandoned titles, filters that are
   remembered, and a menu of episodes in the player.
 submitter: Umbraxakar
